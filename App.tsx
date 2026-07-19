@@ -62,6 +62,7 @@ function AppContent({ isDarkMode }: { isDarkMode: boolean }) {
         <ActionButton
           label="Start Server"
           variant="primary"
+          grow
           disabled={server.status !== 'stopped'}
           onPress={server.start}
           theme={theme}
@@ -69,6 +70,7 @@ function AppContent({ isDarkMode }: { isDarkMode: boolean }) {
         <ActionButton
           label="Stop Server"
           variant="danger"
+          grow
           disabled={server.status === 'stopped'}
           onPress={server.stop}
           theme={theme}
@@ -160,10 +162,10 @@ function ConnectedClient({
           Server busy — not accepting other clients.
         </Text>
       </View>
-
+      
       <ActionButton
         label="Disconnect Client"
-        variant="danger"
+        variant="primary"
         onPress={onDisconnect}
         theme={theme}
       />
@@ -214,12 +216,14 @@ function ActionButton({
   label,
   variant,
   disabled,
+  grow,
   onPress,
   theme,
 }: {
   label: string;
   variant: 'primary' | 'danger';
   disabled?: boolean;
+  grow?: boolean;
   onPress: () => void;
   theme: Theme;
 }) {
@@ -231,6 +235,7 @@ function ActionButton({
       disabled={disabled}
       style={({ pressed }) => [
         styles.button,
+        grow && styles.grow,
         {
           backgroundColor: base,
           opacity: disabled ? 0.4 : pressed ? 0.85 : 1,
@@ -340,15 +345,22 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   button: {
-    flex: 1,
+    // flex: 1,
+    // minHeight: 48,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  grow: {
+    flexGrow: 1,
   },
   buttonText: {
     color: '#ffffff',
     fontSize: 15,
+    lineHeight: 20,
     fontWeight: '600',
+    textAlign: 'center',
   },
   sectionTitle: {
     fontSize: 16,
